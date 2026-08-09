@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creative Industries Expo — Delegate Badge & Networking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2340;
+  --navy-2:#1B3559;
+  --paper:#E9EEF4;
+  --card:#FFFFFF;
+  --amber:#E39A2C;
+  --coral:#E05C43;
+  --slate:#5C6E85;
+  --line:#D3DBE5;
+  --radius:14px;
+  --font:"Figtree","Avenir Next","Segoe UI",Calibri,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --display:"Fraunces","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  background:var(--paper);
+  background-image:linear-gradient(180deg,#DFE6EF 0,var(--paper) 320px);
+  color:var(--navy);
+  font-size:17px;
+  line-height:1.45;
+  padding-bottom:40px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ---------- masthead ---------- */
+.masthead{
+  background:var(--navy);
+  color:#fff;
+  padding:18px 0 20px;
+  border-bottom:5px solid var(--amber);
+}
+.eyebrow{
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--amber);font-weight:700;margin:0 0 6px;
+}
+.masthead h1{
+  margin:0;font-family:var(--display);font-size:28px;line-height:1.1;
+  font-weight:600;letter-spacing:-.015em;
+}
+.venue{margin:8px 0 0;font-size:14px;color:#AFC0D6;letter-spacing:.02em}
+
+/* ---------- shared ---------- */
+.screen{display:block}
+.screen[hidden]{display:none}
+.panel{display:block}
+.panel[hidden]{display:none}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin:16px 0;
+}
+h2{font-family:var(--display);font-weight:600;font-size:23px;margin:0 0 6px;letter-spacing:-.015em}
+h3{font-family:var(--display);font-weight:600;font-size:18px;margin:22px 0 8px;letter-spacing:-.01em}
+p.lead{margin:0 0 14px;color:var(--slate);font-size:15.5px}
+.small{font-size:14px;color:var(--slate)}
+
+/* ---------- draw screen ---------- */
+.deckwrap{text-align:center;padding:8px 0 4px}
+.deckstack{
+  position:relative;height:120px;margin:6px auto 18px;width:190px;
+}
+.deckstack span{
+  position:absolute;inset:0;border-radius:10px;background:#fff;
+  border:1px solid var(--line);box-shadow:0 2px 0 rgba(15,35,64,.06);
+}
+.deckstack span:nth-child(1){transform:rotate(-5deg) translateY(4px)}
+.deckstack span:nth-child(2){transform:rotate(3deg)}
+.deckstack span:nth-child(3){
+  transform:rotate(-1deg);
+  background:linear-gradient(180deg,var(--navy) 0 34px,#fff 34px);
+}
+.deckstack em{
+  position:absolute;left:0;right:0;top:46px;font-style:normal;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);
+}
+.deckstack strong{
+  position:absolute;left:0;right:0;top:12px;color:#fff;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+}
+button{font-family:var(--font)}
+.btn{
+  display:inline-block;width:100%;min-height:58px;border:0;border-radius:12px;
+  background:var(--coral);color:#fff;font-size:19px;font-weight:700;
+  letter-spacing:.01em;cursor:pointer;padding:14px 18px;
+}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#B9C4D2;cursor:default}
+.btn-ghost{
+  background:transparent;color:var(--navy-2);border:1.5px solid var(--line);
+  font-size:16px;min-height:48px;font-weight:600;
+}
+.btn-mini{
+  width:auto;min-height:42px;padding:8px 14px;font-size:15px;border-radius:9px;
+  background:var(--navy-2);color:#fff;border:0;font-weight:600;cursor:pointer;
+}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.tally div{
+  border:1px solid var(--line);border-radius:9px;padding:8px 6px;background:#fff;
+  font-size:12.5px;text-align:center;color:var(--slate);
+}
+.tally b{display:block;font-size:19px;color:var(--navy);line-height:1.2}
+.tally i{display:block;height:4px;border-radius:3px;margin:0 auto 6px;width:26px;font-style:normal}
+
+/* ---------- badge ---------- */
+.lanyard{position:relative;height:54px;margin-top:6px}
+.lanyard i{
+  position:absolute;top:0;width:15px;height:44px;background:var(--navy-2);
+  border-radius:2px;
+}
+.lanyard i:first-child{left:calc(50% - 34px);transform:rotate(19deg)}
+.lanyard i:last-child{left:calc(50% + 19px);transform:rotate(-19deg)}
+.lanyard b{
+  position:absolute;top:38px;left:50%;transform:translateX(-50%);
+  width:52px;height:16px;background:#9FB0C4;border-radius:4px;
+}
+.badge{
+  background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 10px 26px rgba(15,35,64,.13);position:relative;
+}
+.badge.deal{animation:deal .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes deal{from{opacity:0;transform:translateY(-22px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.badge-top{
+  background:var(--navy);color:#fff;padding:11px 16px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.badge-top span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#AFC0D6}
+.badge-top b{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.badge-body{padding:18px 18px 20px;border-left:9px solid var(--ind,#888)}
+.ind-label{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);margin:0 0 2px}
+.ind-name{
+  font-family:var(--display);font-size:38px;line-height:1.02;font-weight:600;margin:0 0 4px;
+  color:var(--ind,#222);letter-spacing:-.025em;text-transform:capitalize;
+}
+.badge-no{font-size:13px;color:var(--slate);margin:0 0 16px}
+
+/* ---------- forms ---------- */
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--slate);margin:14px 0 5px}
+input[type=text],textarea,select{
+  width:100%;font-family:var(--font);font-size:16.5px;color:var(--navy);
+  padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;background:#FBFCFE;
+}
+input[type=text]:focus,textarea:focus,select:focus{
+  outline:3px solid rgba(227,154,44,.5);outline-offset:1px;border-color:var(--amber);
+}
+textarea{min-height:78px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{
+  border:1.5px solid var(--line);background:#fff;border-radius:20px;
+  padding:8px 13px;font-size:14.5px;color:var(--navy-2);cursor:pointer;font-weight:600;
+}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:5;background:var(--paper);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  padding:10px 0;border-bottom:1px solid var(--line);
+}
+.tab{
+  border:0;background:#DAE2EC;color:var(--navy-2);border-radius:10px;
+  min-height:46px;font-size:14.5px;font-weight:700;cursor:pointer;padding:6px 4px;
+}
+.tab[aria-selected=true]{background:var(--navy);color:#fff}
+
+/* ---------- model script ---------- */
+.script{
+  background:#FFF8EC;border:1.5px solid #F2DDB6;border-left:5px solid var(--amber);
+  border-radius:10px;padding:14px 15px;font-size:17.5px;line-height:1.55;
+}
+.script .gap{color:#A9784E;font-style:italic}
+.script .fill{font-weight:700;color:var(--navy)}
+
+/* ---------- phrase bank ---------- */
+details{border:1px solid var(--line);border-radius:11px;background:#fff;margin:10px 0;overflow:hidden}
+summary{
+  cursor:pointer;padding:14px 15px;font-weight:700;font-size:16.5px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--coral);font-size:22px;font-weight:700;line-height:1}
+details[open] summary::after{content:"–"}
+details[open] summary{border-bottom:1px solid var(--line)}
+.phr{margin:0;padding:6px 15px 14px;list-style:none}
+.phr li{padding:8px 0;border-bottom:1px dashed #E6ECF3;font-size:16.5px}
+.phr li:last-child{border-bottom:0}
+.phr li b{color:var(--coral);font-weight:700}
+.fn{display:block;font-size:12.5px;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+
+/* ---------- contacts ---------- */
+.count{
+  display:flex;align-items:baseline;gap:10px;background:var(--navy);color:#fff;
+  border-radius:12px;padding:14px 16px;
+}
+.count b{font-family:var(--display);font-size:38px;line-height:1;font-weight:600}
+.count span{font-size:14px;color:#AFC0D6;letter-spacing:.03em}
+.contact{
+  border:1px solid var(--line);border-left:6px solid var(--ind,var(--slate));
+  border-radius:11px;background:#fff;padding:13px 14px;margin:10px 0;position:relative;
+}
+.contact h4{margin:0;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.contact p{margin:3px 0 0;font-size:15px;color:var(--slate)}
+.contact .del{
+  position:absolute;top:8px;right:8px;border:0;background:#F0F3F7;color:var(--slate);
+  border-radius:8px;width:40px;height:36px;font-size:17px;cursor:pointer;
+}
+.empty{border:1.5px dashed var(--line);border-radius:11px;padding:18px;text-align:center;color:var(--slate);font-size:15px}
+footer{margin:26px 0 10px;text-align:center}
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  background:var(--navy);color:#fff;padding:12px 20px;border-radius:24px;font-size:15px;
+  opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;
+}
+.toast.on{opacity:1}
+@media (min-width:620px){
+  body{font-size:18px}
+  .masthead h1{font-size:36px}
+  .ind-name{font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  .tabs,.btn,.btn-mini,.btn-ghost,footer,.del{display:none!important}
+  body{background:#fff}
+  .panel[hidden]{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Delegate badge &amp; contact book</p>
+    <h1>Global Creative Industries Expo</h1>
+    <p class="venue">Hall 3 · Riverside Convention Centre · Networking lunch, 12:30</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ SCREEN 1: DRAW ============ -->
+<section class="screen" id="screenDraw">
+  <div class="card deckwrap">
+    <h2>Collect your badge</h2>
+    <p class="lead">Tap the button to take one badge from the stack. Your badge tells you which industry you work in.</p>
+    <div class="deckstack" aria-hidden="true">
+      <span></span><span></span>
+      <span><strong>Expo delegate</strong></span>
+      <em id="deckCount">30 badges left</em>
+    </div>
+    <button class="btn" id="drawBtn">Take a badge</button>
+    <div class="tally" id="tally"></div>
+    <p class="small" style="margin-top:14px">30 badges: five delegates in each of the six industries.</p>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2: EVENT ============ -->
+<section class="screen" id="screenEvent" hidden>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-panel="pBadge" aria-selected="true">Badge</button>
+    <button class="tab" role="tab" data-panel="pSpeak" aria-selected="false">Speaking</button>
+    <button class="tab" role="tab" data-panel="pContacts" aria-selected="false">Contacts</button>
+  </div>
+
+  <!-- ---- BADGE ---- -->
+  <div class="panel" id="pBadge">
+    <div class="lanyard" aria-hidden="true"><i></i><i></i><b></b></div>
+    <div class="badge deal" id="badgeCard">
+      <div class="badge-top"><span>Global Creative Industries Expo</span><b>Delegate</b></div>
+      <div class="badge-body" id="badgeBody">
+        <p class="ind-label">Your industry</p>
+        <p class="ind-name" id="indName">—</p>
+        <p class="badge-no" id="badgeNo">Badge 0 of 30</p>
+        <p class="small" id="nameLine" style="font-size:15px;color:var(--navy)"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Invent your role</h2>
+      <p class="lead">Work with your partner. You both work for the same company — agree on the company name and where it is based.</p>
+
+      <label for="fName">Your name</label>
+      <input type="text" id="fName" placeholder="e.g. Frances Mullan" autocomplete="off">
+
+      <label for="fTitle">Your job title</label>
+      <input type="text" id="fTitle" placeholder="e.g. Head of Marketing" autocomplete="off">
+      <div class="chips" id="titleChips"></div>
+
+      <div class="row2">
+        <div>
+          <label for="fCompany">Company name</label>
+          <input type="text" id="fCompany" placeholder="e.g. Northlight Studios" autocomplete="off">
+        </div>
+        <div>
+          <label for="fCity">Based in</label>
+          <input type="text" id="fCity" placeholder="e.g. Bangkok" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label for="fColName">Your colleague's name</label>
+          <input type="text" id="fColName" placeholder="Your partner" autocomplete="off">
+        </div>
+        <div>
+          <label for="fColTitle">Their job title</label>
+          <input type="text" id="fColTitle" placeholder="e.g. Video Producer" autocomplete="off">
+        </div>
+      </div>
+
+      <label for="fDuties">One sentence about what you do</label>
+      <input type="text" id="fDuties" placeholder="e.g. I'm in charge of attracting new customers." autocomplete="off">
+      <div class="chips" id="dutyChips"></div>
+    </div>
+  </div>
+
+  <!-- ---- SPEAKING ---- -->
+  <div class="panel" id="pSpeak" hidden>
+    <div class="card">
+      <h2>Your introduction</h2>
+      <p class="lead">This changes as you fill in your badge. Read it aloud twice, then say it without looking.</p>
+      <div class="script" id="scriptSelf"></div>
+      <h3>Introducing your colleague</h3>
+      <div class="script" id="scriptCol"></div>
+    </div>
+
+    <div class="card">
+      <h2>Useful phrases</h2>
+      <p class="lead">Tap a heading to open it. Choose one phrase from each group before you start.</p>
+
+      <details open>
+        <summary>Meeting and greeting</summary>
+        <ul class="phr">
+          <li>Hello — I don't think we've met. I'm <b>[name]</b>.<span class="fn">first contact</span></li>
+          <li>Nice to finally meet you in person.<span class="fn">you have emailed before</span></li>
+          <li>Great to see you again. How's it going?<span class="fn">you have met before</span></li>
+          <li>Did you have a good trip?<span class="fn">small talk</span></li>
+          <li>So, is this your first time in <b>[city]</b>?<span class="fn">small talk</span></li>
+          <li>Can I get you a coffee?<span class="fn">being a good host</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Introducing your colleague</summary>
+        <ul class="phr">
+          <li>Can I introduce you to <b>[name]</b>? She works with me at <b>[company]</b>.</li>
+          <li>Have you met <b>[name]</b> before? He runs our design team.</li>
+          <li><b>[Name]</b>, this is <b>[name]</b> — she's the <b>[job title]</b> at <b>[company]</b>.</li>
+          <li>Do you know the people from <b>[company]</b>? Let's go and say hello.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Talking about your job</summary>
+        <ul class="phr">
+          <li>I <b>lead</b> a small team of three designers.</li>
+          <li>My work <b>involves</b> planning events and social media.</li>
+          <li>I'm <b>in charge of</b> new customers.</li>
+          <li>I'm <b>responsible for</b> the whole production budget.</li>
+          <li>I <b>report to</b> the Head of Strategy.</li>
+          <li>I <b>take care of</b> all the camera equipment.</li>
+          <li>I <b>coordinate</b> closely with the sound department.</li>
+          <li>I have to <b>make sure</b> everything is ready on time.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Saying goodbye politely</summary>
+        <ul class="phr">
+          <li>Sorry to rush off so soon, but I have another meeting.</li>
+          <li>Excuse me — I must take this call.</li>
+          <li>OK, so we need to leave it there, I'm afraid.</li>
+          <li>It was lovely to meet you. Shall we swap contact details?<span class="fn">useful contact</span></li>
+          <li>Thank you for coming — have a safe trip!<span class="fn">closing politely</span></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <!-- ---- CONTACTS ---- -->
+  <div class="panel" id="pContacts" hidden>
+    <div class="card">
+      <div class="count"><b id="cCount">0</b><span>useful contacts made</span></div>
+      <h3 style="margin-top:20px">Add a contact</h3>
+      <p class="lead">Only write down the people who could be useful to your company.</p>
+
+      <label for="cName">Their name</label>
+      <input type="text" id="cName" placeholder="e.g. Donovan Parsons" autocomplete="off">
+
+      <div class="row2">
+        <div>
+          <label for="cCompany">Company</label>
+          <input type="text" id="cCompany" placeholder="Their company" autocomplete="off">
+        </div>
+        <div>
+          <label for="cInd">Industry</label>
+          <select id="cInd"></select>
+        </div>
+      </div>
+
+      <label for="cWhy">Why could they be useful?</label>
+      <input type="text" id="cWhy" placeholder="e.g. They need music for their new game." autocomplete="off">
+      <div class="chips" id="whyChips"></div>
+
+      <button class="btn" id="addBtn" style="margin-top:16px">Add to my contacts</button>
+    </div>
+
+    <div class="card">
+      <h2>My contact book</h2>
+      <div id="contactList"></div>
+    </div>
+  </div>
+
+  <footer>
+    <button class="btn btn-ghost" id="resetBtn">Teacher: reset badges for the next class</button>
+  </footer>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var INDUSTRIES = [
+    {key:"architecture", name:"Architecture", color:"#3E6B8A",
+     titles:["Project Architect","Head of Design","Site Manager","Sustainability Lead"]},
+    {key:"fashion", name:"Fashion", color:"#B93F82",
+     titles:["Head Designer","Brand Manager","Buyer","Production Coordinator"]},
+    {key:"movies", name:"Movies", color:"#6B4E9E",
+     titles:["Producer","Camera Operator","Location Manager","Head of Casting"]},
+    {key:"music", name:"Music", color:"#12776D",
+     titles:["Label Manager","Tour Manager","Sound Engineer","Talent Scout"]},
+    {key:"toy makers", name:"Toy makers", color:"#C96A1E",
+     titles:["Product Designer","Safety Manager","Head of Sales","Packaging Lead"]},
+    {key:"video games", name:"Video games", color:"#4A55C4",
+     titles:["Lead Developer","Game Designer","Community Manager","Head of Testing"]}
+  ];
+  var PER = 5, TOTAL = INDUSTRIES.length * PER;
+
+  var DUTIES = [
+    "I lead a small team of four.",
+    "My work involves planning our events.",
+    "I'm in charge of finding new customers.",
+    "I'm responsible for the budget.",
+    "I report to the Head of Strategy.",
+    "I coordinate with the design team."
+  ];
+  var WHYS = ["Same industry","Possible client","Could supply us","Good for events","Knows the right people"];
+
+  var deck = [], drawn = 0, mine = null, contacts = [];
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function buildDeck(){
+    deck=[]; drawn=0;
+    INDUSTRIES.forEach(function(ind){
+      for(var i=0;i<PER;i++) deck.push(ind.key);
+    });
+    shuffle(deck);
+    renderTally();
+  }
+  function ind(key){
+    for(var i=0;i<INDUSTRIES.length;i++) if(INDUSTRIES[i].key===key) return INDUSTRIES[i];
+    return INDUSTRIES[0];
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
+    });
+  }
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("on");
+    clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove("on");},1800);
+  }
+
+  /* ---------- deck screen ---------- */
+  function renderTally(){
+    var left = deck.length - drawn;
+    $("deckCount").textContent = left===1 ? "1 badge left" : left + " badges left";
+    var rest = deck.slice(drawn);
+    var html = INDUSTRIES.map(function(x){
+      var n = rest.filter(function(k){return k===x.key;}).length;
+      return '<div><i style="background:'+x.color+'"></i><b>'+n+'</b>'+esc(x.name)+'</div>';
+    }).join("");
+    $("tally").innerHTML = html;
+    $("drawBtn").disabled = left===0;
+    if(left===0) $("drawBtn").textContent = "All 30 badges taken";
+  }
+
+  $("drawBtn").addEventListener("click", function(){
+    if(drawn>=deck.length) return;
+    var key = deck[drawn++];
+    mine = { ind:key, no:drawn };
+    renderTally();
+    showBadge();
+    $("screenDraw").hidden = true;
+    $("screenEvent").hidden = false;
+    window.scrollTo(0,0);
+  });
+
+  /* ---------- badge ---------- */
+  function showBadge(){
+    var x = ind(mine.ind);
+    $("badgeBody").style.setProperty("--ind", x.color);
+    $("indName").textContent = x.name;
+    $("badgeNo").textContent = "Badge " + mine.no + " of " + TOTAL;
+    var card = $("badgeCard");
+    card.classList.remove("deal"); void card.offsetWidth; card.classList.add("deal");
+
+    $("titleChips").innerHTML = x.titles.map(function(t){
+      return '<button type="button" class="chip" data-fill="fTitle">'+esc(t)+'</button>';
+    }).join("");
+    $("dutyChips").innerHTML = DUTIES.map(function(t){
+      return '<button type="button" class="chip" data-fill="fDuties">'+esc(t)+'</button>';
+    }).join("");
+    updateBadgeName();
+  }
+
+  function val(id){ return $(id).value.trim(); }
+
+  function updateBadgeName(){
+    var n = val("fName"), t = val("fTitle"), c = val("fCompany");
+    var line = [n, t, c].filter(Boolean).join(" · ");
+    $("nameLine").textContent = line;
+    updateScripts();
+  }
+
+  function gap(text, placeholder){
+    return text ? '<span class="fill">'+esc(text)+'</span>'
+                : '<span class="gap">['+placeholder+']</span>';
+  }
+
+  function updateScripts(){
+    var name=val("fName"), title=val("fTitle"), company=val("fCompany"),
+        city=val("fCity"), col=val("fColName"), colT=val("fColTitle"),
+        duty=val("fDuties"), x=ind(mine.ind);
+
+    $("scriptSelf").innerHTML =
+      'Hello, I don\'t think we\'ve met. I\'m ' + gap(name,"your name") + '. ' +
+      'I\'m the ' + gap(title,"job title") + ' at ' + gap(company,"company") + ', ' +
+      'a ' + esc(x.name.toLowerCase()) + ' company based in ' + gap(city,"city") + '. ' +
+      (duty ? '<span class="fill">'+esc(duty)+'</span> ' : '<span class="gap">[what you do]</span> ') +
+      'And you? What do you do?';
+
+    $("scriptCol").innerHTML =
+      'Can I introduce you to ' + gap(col,"colleague's name") + '? ' +
+      'She works with me at ' + gap(company,"company") + ' — she\'s our ' + gap(colT,"their job title") + '.';
+  }
+
+  ["fName","fTitle","fCompany","fCity","fColName","fColTitle","fDuties"].forEach(function(id){
+    $(id).addEventListener("input", updateBadgeName);
+  });
+
+  document.addEventListener("click", function(e){
+    var chip = e.target.closest ? e.target.closest(".chip[data-fill]") : null;
+    if(!chip) return;
+    var target = $(chip.getAttribute("data-fill"));
+    target.value = chip.textContent;
+    var group = chip.parentNode.querySelectorAll(".chip");
+    for(var i=0;i<group.length;i++) group[i].setAttribute("aria-pressed", group[i]===chip ? "true":"false");
+    if(chip.getAttribute("data-fill")==="cWhy"){ return; }
+    updateBadgeName();
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll(".tab");
+  Array.prototype.forEach.call(tabs, function(tab){
+    tab.addEventListener("click", function(){
+      Array.prototype.forEach.call(tabs, function(t){
+        var on = t===tab;
+        t.setAttribute("aria-selected", on ? "true":"false");
+        $(t.getAttribute("data-panel")).hidden = !on;
+      });
+      window.scrollTo(0,0);
+    });
+  });
+
+  /* ---------- contacts ---------- */
+  $("cInd").innerHTML = '<option value="">Choose…</option>' +
+    INDUSTRIES.map(function(x){ return '<option value="'+x.key+'">'+esc(x.name)+'</option>'; }).join("");
+  $("whyChips").innerHTML = WHYS.map(function(w){
+    return '<button type="button" class="chip" data-fill="cWhy">'+esc(w)+'</button>';
+  }).join("");
+
+  $("addBtn").addEventListener("click", function(){
+    var n = val("cName");
+    if(!n){ toast("Write their name first."); $("cName").focus(); return; }
+    contacts.push({ name:n, company:val("cCompany"), ind:$("cInd").value, why:val("cWhy") });
+    $("cName").value=""; $("cCompany").value=""; $("cWhy").value=""; $("cInd").value="";
+    Array.prototype.forEach.call($("whyChips").children, function(c){ c.setAttribute("aria-pressed","false"); });
+    renderContacts();
+    toast("Contact added.");
+    $("cName").focus();
+  });
+
+  function renderContacts(){
+    $("cCount").textContent = contacts.length;
+    if(!contacts.length){
+      $("contactList").innerHTML = '<div class="empty">No contacts yet. Go and meet someone, then come back and write their name.</div>';
+    } else {
+      $("contactList").innerHTML = contacts.map(function(c,i){
+        var col = c.ind ? ind(c.ind).color : "#5C6E85";
+        var sub = [c.company, c.ind ? ind(c.ind).name : ""].filter(Boolean).join(" · ");
+        return '<div class="contact" style="--ind:'+col+'">'+
+          '<button class="del" data-del="'+i+'" aria-label="Remove '+esc(c.name)+'">×</button>'+
+          '<h4>'+esc(c.name)+'</h4>'+
+          (sub ? '<p>'+esc(sub)+'</p>' : '')+
+          (c.why ? '<p>'+esc(c.why)+'</p>' : '')+
+        '</div>';
+      }).join("");
+    }
+  }
+
+  $("contactList").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-del]") : null;
+    if(!b) return;
+    contacts.splice(parseInt(b.getAttribute("data-del"),10),1);
+    renderContacts();
+  });
+
+  /* ---------- reset ---------- */
+  $("resetBtn").addEventListener("click", function(){
+    if(!confirm("Reset the badges? This clears this delegate's badge and contacts.")) return;
+    buildDeck();
+    mine=null; contacts=[];
+    ["fName","fTitle","fCompany","fCity","fColName","fColTitle","fDuties","cName","cCompany","cWhy"]
+      .forEach(function(id){ $(id).value=""; });
+    $("cInd").value="";
+    renderContacts();
+    $("drawBtn").textContent = "Take a badge";
+    $("screenEvent").hidden = true;
+    $("screenDraw").hidden = false;
+    window.scrollTo(0,0);
+  });
+
+  buildDeck();
+  renderContacts();
+})();
+</script>
+</body>
+</html>
